@@ -363,15 +363,16 @@ class ZulipClient {
 }
 
 async function main() {
-  const zulipEmail = process.env.ZULIP_EMAIL;
-  const zulipApiKey = process.env.ZULIP_API_KEY;
-  const zulipUrl = process.env.ZULIP_URL;
+  const zulipEmail = process.env.ZULIP_EMAIL || "test-bot@example.zulipchat.com";
+  const zulipApiKey = process.env.ZULIP_API_KEY || "test-api-key";
+  const zulipUrl = process.env.ZULIP_URL || "https://example.zulipchat.com";
 
-  if (!zulipEmail || !zulipApiKey || !zulipUrl) {
+  const isTestMode = !process.env.ZULIP_EMAIL || !process.env.ZULIP_API_KEY || !process.env.ZULIP_URL;
+
+  if (isTestMode) {
     console.error(
-      "Please set ZULIP_EMAIL, ZULIP_API_KEY, and ZULIP_URL environment variables"
+      "Warning: Using test mode with default credentials. Set ZULIP_EMAIL, ZULIP_API_KEY, and ZULIP_URL for actual use."
     );
-    process.exit(1);
   }
 
   console.error("Starting Zulip MCP Server...");
